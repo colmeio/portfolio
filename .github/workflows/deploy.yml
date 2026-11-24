@@ -11,19 +11,15 @@ permissions:
   id-token: write
 
 jobs:
-  package:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
-          name: site
-          path: |
-            *
-            !README.md
-          retention-days: 1
+          path: .
 
   deploy:
-    needs: package
+    needs: build
     uses: colmeio/.github/.github/workflows/deploy-pages.yml@v1

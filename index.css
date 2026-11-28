@@ -21,6 +21,22 @@ body {
   justify-content: center;
 }
 
+
+a {
+  color: steelblue;
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: all 0.2s;
+}
+
+
+a:hover {
+  text-decoration-style: wavy;
+  color: dodgerblue;
+
+}
+
 main {
   padding: 50px 5%;
   max-width: 700px;
@@ -98,20 +114,5 @@ li>a:hover>img {
 .contact {
   opacity: 0;
   color: steelblue;
-
-}
-
-.contact>a {
-  color: inherit;
-  text-decoration-line: underline;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
-  transition: all 0.2s;
-}
-
-
-.contact>a:hover {
-  text-decoration-style: wavy;
-  color: dodgerblue;
 
 }

@@ -2,6 +2,9 @@
 <html lang="en">
 
 <head>
+  <script>
+    document.documentElement.classList.add("hold");
+  </script>
   <meta charset="UTF-8" />
   <link rel="stylesheet" href="index.css" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,7 +19,7 @@
   <main>
     <header>
       <small class="location">📍 Caracas, Venezuela · Currently working on <a
-          href="https://github.com/colmeio/foundation" target="_blank">Foundation</a></small>
+          href="https://colmeio.github.io/foundation/" target="_blank">Foundation</a></small>
       <h1>Daniel Colmenares Salamanca</h1>
     </header>
 
@@ -60,6 +63,24 @@
       <a href="mailto:hello@loscolmebrothers.com">hello@loscolmebrothers.com</a>
     </section>
   </main>
+
+  <script>
+    setTimeout(function () {
+      document.documentElement.classList.remove("hold");
+    }, 2500);
+    Promise.race([
+      document.fonts.ready,
+      new Promise(function (resolve) {
+        setTimeout(resolve, 900);
+      }),
+    ]).then(function () {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          document.documentElement.classList.remove("hold");
+        });
+      });
+    });
+  </script>
 </body>
 
 </html>

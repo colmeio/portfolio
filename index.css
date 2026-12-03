@@ -129,6 +129,10 @@ li>a:active>img {
   transform: scale(0.97);
 }
 
+.hold :is(.location, h1, .description, li, .contact) {
+  animation-play-state: paused;
+}
+
 @keyframes fade {
   from {
     opacity: 0;
